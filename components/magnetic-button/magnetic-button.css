@@ -1,0 +1,24 @@
+/* Magnetic Button — the visual layer follows the pointer; the hit area never moves. */
+
+[data-magnetic] {
+  position: relative;
+  display: inline-block;
+}
+
+[data-magnetic] > .mb-inner {
+  display: inline-block;
+  transform: translate3d(var(--mb-x, 0), var(--mb-y, 0), 0);
+  transition: transform 400ms cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform;
+}
+
+[data-magnetic].is-active > .mb-inner {
+  transition-duration: 120ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-magnetic] > .mb-inner {
+    transform: none;
+    transition: none;
+  }
+}
