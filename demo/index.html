@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Claude Design Toolkit — Demo</title>
+  <link rel="stylesheet" href="../components/scroll-reveal/scroll-reveal.css">
+  <link rel="stylesheet" href="../components/split-text/split-text.css">
+  <link rel="stylesheet" href="../components/magnetic-button/magnetic-button.css">
+  <style>
+    :root {
+      --color-bg: #0e0e10;
+      --color-surface: #18181b;
+      --color-text: #f4f4f5;
+      --color-text-muted: #a1a1aa;
+      --color-accent: #d4ff3a;
+      --color-focus: #7dd3fc;
+      --font-display: "Georgia", serif;
+      --font-text: system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--color-bg);
+      color: var(--color-text);
+      font-family: var(--font-text);
+      line-height: 1.6;
+    }
+    main { padding: 0 6vw; }
+    section { min-height: 80vh; display: grid; align-content: center; gap: 24px; padding: 96px 0; }
+    h1, h2 { font-family: var(--font-display); font-weight: 400; letter-spacing: -0.03em; line-height: 1; margin: 0; }
+    h1 { font-size: clamp(3rem, 9vw, 8rem); }
+    h2 { font-size: clamp(2rem, 5vw, 4rem); }
+    p { color: var(--color-text-muted); max-width: 60ch; margin: 0; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+    .card { background: var(--color-surface); border-radius: 16px; padding: 32px; }
+    .card strong { display: block; color: var(--color-text); font-size: 1.25rem; margin-bottom: 8px; }
+    .btn {
+      color: #0e0e10; background: var(--color-accent); text-decoration: none;
+      padding: 18px 32px; border-radius: 999px; font-weight: 600;
+    }
+    a:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 4px; border-radius: 999px; }
+    footer { padding: 48px 6vw; color: var(--color-text-muted); font-size: 0.875rem; }
+  </style>
+  <script src="../components/scroll-reveal/scroll-reveal.js" defer></script>
+  <script src="../components/split-text/split-text.js" defer></script>
+  <script src="../components/magnetic-button/magnetic-button.js" defer></script>
+</head>
+<body>
+  <main>
+    <section>
+      <h1 data-split="words">Design that moves with intent</h1>
+      <p data-reveal>Split Text on the headline, Scroll Reveal on the rest. Turn on "reduce motion" in your OS settings to see the instant fallback.</p>
+      <div data-reveal>
+        <a class="btn" href="#components" data-magnetic><span class="mb-inner">See components</span></a>
+      </div>
+    </section>
+
+    <section id="components">
+      <h2 data-split="chars">Three components</h2>
+      <div class="grid" data-reveal-stagger="80">
+        <div class="card" data-reveal><strong>scroll-reveal</strong>Fade-up entrance with IntersectionObserver and optional stagger.</div>
+        <div class="card" data-reveal><strong>split-text</strong>Masked word or character entrance that stays readable to screen readers.</div>
+        <div class="card" data-reveal><strong>magnetic-button</strong>Pointer-following visuals; the click target never moves.</div>
+      </div>
+    </section>
+  </main>
+  <footer>Claude Design Toolkit · MIT License</footer>
+</body>
+</html>
